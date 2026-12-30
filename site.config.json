@@ -1,0 +1,20 @@
+{
+  "siteName": "Whitefield Trading Co. L.L.C.",
+  "siteUrl": "https://whitefieldtrading.com",
+  "whatsappNumber": "971589196300",
+  "whatsappDisplay": "+971 58 919 6300",
+  "phone": "+97144513999",
+  "phoneDisplay": "+971 4 451 3999",
+  "mobile": "+971589196300",
+  "mobileDisplay": "+971 58 919 6300",
+  "email": "sales@whitefieldtrading.com",
+  "address": ["Shop No. 1, 18B Street", "Al Murar, Deira", "Dubai, United Arab Emirates"],
+  "mapQuery": "Whitefield Trading Co. L.L.C, 18B Street, Al Murar, Dubai",
+  "hours": "Mon – Sat, 10:00 am – 10:00 pm",
+  "formEndpoint": "",
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "linkedin": "https://www.linkedin.com/",
+    "facebook": "https://www.facebook.com/"
+  }
+}
