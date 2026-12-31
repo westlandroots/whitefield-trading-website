@@ -4,9 +4,9 @@
 // plus up to 4 catalogue products that have a real photo. Nothing that is not in the catalogue is ever shown.
 // Desktop: a wide panel under the menu bar; hovering or clicking a category updates the right side.
 // Mobile: inside the menu drawer, tapping a category slides in its content, with a Back button.
-import { loadCatalog, esc, productUrl, tierRank } from "./catalog.js?v=20261230specs3";
-import { groupOf, siteMap } from "./discovery.js?v=20261230specs3";
-import { menuGroups, crossGroups, menuGroupOf, inGroup, familyOf } from "./families.js?v=20261230specs3";
+import { loadCatalog, esc, productUrl, tierRank } from "./catalog.js?v=20261231resp1";
+import { groupOf, siteMap } from "./discovery.js?v=20261231resp1";
+import { menuGroups, crossGroups, menuGroupOf, inGroup, familyOf } from "./families.js?v=20261231resp1";
 
 const ORDER = ["mobiles", "tablets", "computers", "audio", "cameras", "camera-accessories", "gaming", "home-lifestyle", "storage-office"];
 const PICKS = 4;            // product photos per category (fewer when the category has fewer photographed products)

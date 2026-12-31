@@ -1,6 +1,7 @@
 // Runs on every page: language (English / Arabic), header behaviour, then loads the page-specific module (js/pages/<data-page>.js).
-import { initI18n } from "./i18n.js?v=20261230specs3";
-import { initMegaMenu } from "./megamenu.js?v=20261230specs3";
+import { initI18n } from "./i18n.js?v=20261231resp1";
+import { initMegaMenu } from "./megamenu.js?v=20261231resp1";
+import { initSearchSuggest } from "./search-suggest.js?v=20261231resp1";
 initI18n();
 const page = document.body.dataset.page;
 
@@ -36,6 +37,9 @@ document.addEventListener("keydown", (e) => {
 
 // "Browse categories" becomes the mega menu (categories, groups, brands and product photos from the catalogue)
 initMegaMenu().catch((err) => console.error("Mega menu failed", err));
+
+// header search: suggestions while typing (brands, categories, products)
+initSearchSuggest();
 
 // desktop: hide the menu row while scrolling down, show it again when scrolling up
 let lastY = scrollY;

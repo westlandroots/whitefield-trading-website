@@ -1,11 +1,11 @@
 // Product detail template (Page 3 redesign demo, 28 Dec 2026). One template for every product page:
 // the static <sku>.html pages carry data-sku on <html>; product.html?sku= also works.
 // Everything shown comes from data/products.json and the approved descriptions in data/ai_content.json.
-// Nothing is invented: no prices, stock, ratings, delivery or warranty claims; missing details say "Details pending".
-import { loadCatalog, imageHTML, whatsappLink, esc, productUrl, tierRank } from "../catalog.js?v=20261230specs3";
-import { CONFIG } from "../config.js?v=20261230specs3";
-import { specRows, variantsOf, swatch, groupOf, groupInfo, siteMap, parseTitle, keySpecs } from "../discovery.js?v=20261230specs3";
-import { familyOf, shortName } from "../families.js?v=20261230specs3";
+// Nothing is invented: no prices, stock, ratings, delivery or warranty claims; missing details are simply left out (31 Dec 2026) and every page ends with the same "Need more details?" line.
+import { loadCatalog, imageHTML, whatsappLink, esc, productUrl, tierRank } from "../catalog.js?v=20261231resp1";
+import { CONFIG } from "../config.js?v=20261231resp1";
+import { specRows, variantsOf, swatch, groupOf, groupInfo, siteMap, parseTitle, keySpecs } from "../discovery.js?v=20261231resp1";
+import { familyOf, shortName } from "../families.js?v=20261231resp1";
 
 const $ = (id) => document.getElementById(id);
 const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -27,6 +27,7 @@ const cleanFeatures = (list, p) => {
     const fw = f.toLowerCase().match(/[a-z0-9]{3,}/g) ?? [];
     const nameWords = new Set(p.name.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []);
     if (fw.length && fw.every((w) => nameWords.has(w) || ["camera", "speaker", "headphones", "the", "and", "with", "from"].includes(w))) return false;
+    if (/^(model( number)?|ean|sku|category):?\s/i.test(f.trim())) return false; // codes already shown under Product identification
     if (CLAIM.test(f) || REPEAT.test(f.trim()) || seen.has(k) || k === p.name.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()) return false;
     seen.add(k); return true;
   });
@@ -71,6 +72,13 @@ export async function init() {
       <a class="btn btn-light" href="contact.html">Contact us</a></div></div>`;
     return;
   }
+
+  // Recently viewed (homepage row): remember the last 12 products opened, only in this browser
+  try {
+    const recent = JSON.parse(localStorage.getItem("wf-recent") || "[]");
+    const list = [p.sku, ...(Array.isArray(recent) ? recent : []).filter((s) => s !== p.sku)].slice(0, 12);
+    localStorage.setItem("wf-recent", JSON.stringify(list));
+  } catch { /* storage blocked: nothing to remember */ }
 
   // ----- text: approved description without unconfirmed claims; a neutral line otherwise
   const sentences = cleanSentences(p.ai?.description);
@@ -172,21 +180,19 @@ export async function init() {
   const out = [];
   const nav = [];
   // Overview
-  const pending = p.details_pending && !p.specs;
   const factRows = [["Brand", brandName(p.brand)], ["Category", p.categoryName], ["Product type", groupInfo(groupOf(p))?.label], ...[...specRows(p).rows, ...extraRows(p)].slice(0, 4)]
     .filter(([, v]) => v && v !== "Other");
   const overview = `<div class="pdx-ov">
       <div class="pdx-ov-main">
         ${sentences.length ? `<div class="pdx-ov-text">${sentences.map((s) => `<span>${esc(s)}</span>`).join(" ")}</div>` : ""}
         ${features.length ? `<h3>Key features</h3><ul class="pdx-feat">${features.map((f) => `<li>${icon("check")}<span>${esc(f)}</span></li>`).join("")}</ul>` : ""}
-        ${!sentences.length && !features.length && p.specs ? `<p class="pdx-ov-note">Key specifications are listed below. <a href="#pdx-specs">See specifications</a> or <a href="${esc(formHref)}">ask us</a> for anything else.</p>` : ""}
-        ${!sentences.length && !features.length && !p.specs ? `<div class="pdx-pending"><strong>Details pending.</strong> A full description for this product has not been added yet. We only show confirmed information. <a href="${esc(formHref)}">Ask us</a> and we'll share the details.</div>` : ""}
-        ${pending && (sentences.length || features.length) ? `<p class="pdx-pending-sm">Full specifications for this product are still being added.</p>` : ""}
       </div>
       <aside class="pdx-ov-side" aria-label="At a glance"><h3>At a glance</h3>
         <dl>${factRows.map(([k, v]) => `<div><dt>${k}</dt><dd><bdi dir="auto">${esc(v)}</bdi></dd></div>`).join("")}</dl>
       </aside></div>`;
-  out.push(section("pdx-overview", "Product overview", "About this product", overview)); nav.push(["pdx-overview", "Overview"]);
+  // No written description or features: skip the overview, the Specifications section follows (31 Dec 2026)
+  const thinOverview = !sentences.length && !features.length;
+  if (!thinOverview) { out.push(section("pdx-overview", "Product overview", "About this product", overview)); nav.push(["pdx-overview", "Overview"]); }
 
   // Specifications
   const spec = specRows(p);
@@ -196,12 +202,12 @@ export async function init() {
     .filter(([, v]) => v && v !== "Other");
   const techRows = [...spec.rows, ...extras];
   const specCards = [
-    techRows.length || spec.missing.length ? `<div class="pdx-spec-card"><h3>Technical details</h3><table class="pdx-spec"><tbody>${techRows.map(tr).join("")}${spec.missing.map((k) => `<tr><th scope="row">${esc(k)}</th><td class="is-pending">Details pending</td></tr>`).join("")}</tbody></table></div>` : "",
+    techRows.length ? `<div class="pdx-spec-card"><h3>Technical details</h3><table class="pdx-spec"><tbody>${techRows.map(tr).join("")}</tbody></table></div>` : "",
     `<div class="pdx-spec-card"><h3>Product identification</h3><table class="pdx-spec"><tbody>${ident.map(tr).join("")}</tbody></table></div>`,
   ].join("");
-  const specNote = spec.missing.length || !techRows.length
-    ? `<p class="pdx-spec-note"><span>${techRows.length ? "“Details pending” means the detail is not in our catalogue yet." : "Technical details for this product are pending."}</span> <span>We only show confirmed information.</span> <a href="${esc(formHref)}">Ask us</a> <span>and we'll confirm it for you.</span></p>` : "";
-  out.push(section("pdx-specs", "Technical specifications", "Specifications", `<div class="pdx-spec-grid">${specCards}</div>${specNote}`)); nav.push(["pdx-specs", "Specifications"]);
+  // the same closing line on every product, however many details are listed
+  const specNote = `<p class="pdx-spec-note"><span>Need more details about this product?</span> <a href="${esc(waSingle)}" target="_blank" rel="noopener">Ask us on WhatsApp</a> <span>or</span> <a href="${esc(formHref)}">send an enquiry</a></p>`;
+  out.push(section("pdx-specs", "Technical specifications", "Specifications", `<div class="pdx-spec-grid${techRows.length > 3 ? "" : " is-single"}">${specCards}</div>${specNote}`)); nav.push(["pdx-specs", "Specifications"]);
 
   // Available variants and other models in the same family
   const fam = familyOf(p);

@@ -296,6 +296,7 @@ const UI = {
   "Message us for the latest price and availability.": "راسلنا لمعرفة أحدث سعر وحالة التوفر.", "Enquire on WhatsApp": "استفسر عبر واتساب",
   "Why buy from Whitefield": "لماذا الشراء من وهتفلد", "Genuine product": "منتج أصلي", "Availability on request": "التوفر عند الطلب", "UAE stock": "مخزون الإمارات",
   "Trade pricing available": "أسعار التجار متاحة", "Key highlights": "أبرز المزايا", "Key features": "المزايا الرئيسية", "Specifications": "المواصفات", "Technical details": "التفاصيل الفنية",
+  "Need more details about this product?": "هل تحتاج إلى مزيد من التفاصيل عن هذا المنتج؟", "Ask us on WhatsApp": "اسألنا عبر واتساب", "send an enquiry": "أرسل استفسارًا",
   "Product identification": "تعريف المنتج", "Range": "المجموعة", "Not listed": "غير مدرج", "Features": "الميزات", "Compatible with": "متوافق مع", "Platform": "المنصة", "Genre": "النوع", "Players": "عدد اللاعبين", "Publisher": "الناشر", "Disc drive": "محرك الأقراص", "Ask us": "اسألنا", "Key specifications are listed below.": "المواصفات الرئيسية مذكورة أدناه.", "See specifications": "عرض المواصفات", "or": "أو", "ask us": "اسألنا", "for anything else.": "عن أي معلومات أخرى.",
   "“Not listed” means the detail is not in our catalogue yet. We only show confirmed information.": "«غير مدرج» يعني أن هذه المعلومة غير موجودة في كتالوجنا بعد. نعرض المعلومات المؤكدة فقط.",
   "and we'll confirm it for you.": "وسنؤكدها لك.", "Each option is a separate product with its own SKU.": "كل خيار منتج مستقل برمز منتج (SKU) خاص به.",
@@ -392,6 +393,12 @@ const UI = {
   "All brand names and trademarks belong to their respective owners.": "جميع أسماء العلامات والعلامات التجارية مملوكة لأصحابها المعنيين.",
   "Shop No. 1, 18B Street, Al Murar": "محل رقم 1، شارع ⁦18B⁩، المرر",
   "Deira, Dubai, United Arab Emirates": "ديرة، دبي، الإمارات العربية المتحدة",
+  // Customer improvements (31 Dec 2026): search suggestions
+  // Product-focused homepage (31 Dec 2026): Shop by brand, Recently viewed, business strip
+  "Choose a brand": "اختر علامة تجارية", "Products from the chosen brand": "منتجات العلامة التجارية المختارة",
+  "Your history": "سجل التصفح", "Recently viewed": "شوهدت مؤخراً", "Recently viewed products": "المنتجات التي شوهدت مؤخراً", "Clear": "مسح",
+  "Buying for your business?": "تشترون لشركتكم؟", "Send us your product list and quantities. Our team replies with price and availability.": "أرسلوا لنا قائمة المنتجات والكميات، وسيرد فريقنا بالسعر والتوفر.",
+  "Search suggestions": "اقتراحات البحث", "No matching products": "لا توجد منتجات مطابقة",
 };
 
 export const EXACT = { ...CATEGORIES, ...GROUPS, ...COLOURS, ...SPECS, ...UI };

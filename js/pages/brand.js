@@ -1,9 +1,9 @@
 // Brand landing pages, range pages and series pages. The static page carries data-brand / data-range / data-series on <html>.
 // brands.html (data-brand="all") is the brand directory: featured brands, search, A to Z and logo cards.
-import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261230specs3";
-import { CONFIG } from "../config.js?v=20261230specs3";
-import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261230specs3";
-import { BRAND_AR } from "../i18n-ar.js?v=20261230specs3";
+import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261231resp1";
+import { CONFIG } from "../config.js?v=20261231resp1";
+import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261231resp1";
+import { BRAND_AR } from "../i18n-ar.js?v=20261231resp1";
 
 const MAIN = ["Apple", "Sony", "JBL", "Fujifilm", "HP", "DJI", "Anker", "SanDisk", "Samsung", "Canon", "Nikon"];
 // A real catalogue photo for a range tile where the first product with a photo is not the best picture (brand|range: SKU).

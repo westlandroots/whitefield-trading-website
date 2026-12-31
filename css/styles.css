@@ -2414,7 +2414,7 @@ html[lang="ar"] input::placeholder, html[lang="ar"] textarea::placeholder { font
 }
 
 /* =====================================================================
-   Homepage redesign demo (28 Dec 2026, v=20261230specs3). Homepage only:
+   Homepage redesign demo (28 Dec 2026, v=20261231resp1). Homepage only:
    header extras, banner controls, quick shop, discover, collection tiles,
    compact new arrivals, brand marquee, Whitefield Picks, business band.
    ===================================================================== */
@@ -3987,4 +3987,166 @@ body[data-page] .wf-foot .wf-dl dd a.wf-dir:hover { color: #fff; }
 @media (max-width: 899px) {
   body[data-page] .wf-foot { padding-block-end: 0; }
   .wf-base { padding-block-end: calc(68px + env(safe-area-inset-bottom)); }
+}
+
+/* =====================================================================================================
+   Customer improvements (31 Dec 2026; trust bar removed 31 Dec at the user's request): New arrivals moved up with full-size cards,
+   header search suggestions, shorter banner on phones
+   ===================================================================================================== */
+
+/* New arrivals: full-size photo cards (same design as Discover), right under Shop by Category */
+[data-page="home"] .na-sec { background: #fff; padding-block: calc(var(--hs, 48px) + 4px) calc(var(--hs, 48px) - 8px) !important; }
+[data-page="home"] .na-sec h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+[data-page="home"] .na-sec .section-head { margin-block-end: 20px; }
+[data-page="home"] .na-sec + .dc-sec { padding-top: 0 !important; }
+[data-page="home"] .na-sec + .dc-sec > .container { padding-top: calc(var(--hs, 48px) - 8px); border-top: 1px solid #ece9df; }
+[data-page="home"] .na-big { grid-auto-columns: 62%; }
+@media (min-width: 640px) { [data-page="home"] .na-big { grid-auto-columns: calc((100% - 32px - 30px) / 3); } }
+@media (min-width: 900px) { [data-page="home"] .na-big { grid-auto-columns: calc((100% - 32px - 42px) / 4); } }
+@media (min-width: 1200px) { [data-page="home"] .na-big { grid-auto-columns: calc((100% - 56px) / 5); column-gap: 14px; } }
+.nab .dcx-media .na-badge { position: absolute; z-index: 1; top: 10px; inset-inline-start: 10px; padding: 3px 10px; border-radius: 999px; background: var(--green); color: var(--gold); font-size: .66rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.nab .card-brand { margin: 0 2px; }
+.nab .dcx-title { min-height: 2.7em; }
+
+/* Header search suggestions (all pages) */
+.header-search { position: relative; }
+.ss-box { position: absolute; z-index: 60; top: calc(100% + 8px); inset-inline-start: 0; width: max(100%, min(460px, calc(100vw - 32px))); max-height: min(70vh, 520px); overflow-y: auto; padding: 8px; border: 1px solid #e6e3d8; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 22px 48px rgba(2, 42, 23, .22); text-align: start; }
+.ss-box[hidden] { display: none; }
+.ss-group + .ss-group { margin-top: 4px; padding-top: 4px; border-top: 1px solid #efece4; }
+.ss-h { margin: 6px 10px 4px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-600); }
+.ss-opt { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.ss-opt:hover, .ss-opt[aria-selected="true"] { background: var(--green-100); }
+.ss-opt .i { flex: none; width: 18px; height: 18px; color: var(--green); }
+.ss-brand { display: inline-flex; min-height: 40px; }
+.ss-chip { font-weight: 800; color: var(--green); }
+.ss-cat span { font-weight: 700; color: var(--green); }
+.ss-thumb { flex: none; display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; border-radius: 10px; background: #f5f5f7; }
+.ss-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
+.ss-text { display: flex; flex-direction: column; min-width: 0; }
+.ss-brandname { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-600); }
+.ss-name { font-size: .88rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ss-none { margin: 8px 10px; font-size: .88rem; color: var(--muted); }
+.ss-all { margin-top: 4px; border-top: 1px solid #efece4; border-radius: 0 0 10px 10px; font-weight: 800; color: var(--green); }
+
+/* Phones: shorter banner (text beside the picture) and one row of brand logos, so categories show on the first screen */
+@media (max-width: 639px) {
+  [data-page="home"] .hb2 .hb-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 8px; align-items: center; padding-block: 22px 74px; }
+  [data-page="home"] .hb2 .hb-text, [data-page="home"] .hb2 .hb-link, [data-page="home"] .hb2 .hbx-note { display: none; }
+  [data-page="home"] .hb2 .hb-eyebrow { margin-bottom: 8px; font-size: .6rem; letter-spacing: .1em; gap: 6px; }
+  [data-page="home"] .hb2 .hb-eyebrow::before { width: 14px; }
+  [data-page="home"] .hb2 .hb-title { max-width: none; margin-bottom: 14px; font-size: 1.45rem; line-height: 1.1; }
+  [data-page="home"] .hb2 .hb-actions .btn-lg { min-height: 42px; padding: 8px 14px; font-size: .84rem; }
+  [data-page="home"] .hb2 .hb-visual { height: 190px; }
+  [data-page="home"] .hbx-v1 .hbx-prod { overflow: visible; }
+  [data-page="home"] .hbx-v1 .ip-back { display: none; }
+  [data-page="home"] .hbx-v1 .ip-front { height: 96%; }
+  [data-page="home"] .tb-grid { grid-template-rows: 54px; }
+  [data-page="home"] .tb-sub { display: none; }
+}
+
+/* ==========================================================================
+   Product-focused homepage (31 Dec 2026): Shop by brand tabs, Recently viewed,
+   slim business strip (replaces Why choose Whitefield + How can we help)
+   ========================================================================== */
+[data-page="home"] .sb-sec, [data-page="home"] .rv-sec { background: #fff; padding-block: var(--hs) !important; }
+[data-page="home"] .dc-sec + .sb-sec { padding-top: 0 !important; }
+[data-page="home"] .dc-sec + .sb-sec > .container { padding-top: var(--hs); border-top: 1px solid #ece9df; }
+.sb-tabs { margin-top: -6px; }
+.sb-track .dcx-media, .rv-track .dcx-media { position: relative; }
+.rv-clear { min-height: 36px; padding: 6px 14px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: var(--muted); font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.rv-clear:hover { border-color: var(--gold); color: var(--green); }
+.rv-clear:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+[data-page="home"] .biz-strip { padding-block: var(--hs) calc(var(--hs) + 4px); background: var(--bg); }
+.bz-in { position: relative; overflow: hidden; display: grid; gap: 16px; align-items: center; padding: 20px 18px; border-radius: 18px; color: #fff; background: radial-gradient(520px 220px at 100% 0%, rgba(224, 169, 80, .16), transparent 70%), var(--green); }
+.bz-in::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--gold); }
+.bz-ico { display: none; }
+.bz-copy h2 { margin: 0 0 4px; color: #fff; font-size: clamp(1.1rem, 2vw, 1.35rem); }
+.bz-copy p { margin: 0; color: rgba(255, 255, 255, .78); font-size: .9rem; line-height: 1.5; }
+.bz-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.bz-acts .btn { min-height: 44px; }
+.bz-acts .btn-outline .i { width: 18px; height: 18px; margin-inline-end: 6px; }
+@media (min-width: 900px) {
+  .bz-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; padding: 22px 28px; }
+  .bz-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(145deg, var(--gold), #c98d33); color: var(--green-900); }
+  .bz-ico .i { width: 22px; height: 22px; }
+  .bz-acts { flex-wrap: nowrap; }
+}
+@media (max-width: 639px) {
+  .bz-acts .btn { flex: 1 1 auto; justify-content: center; }
+  .rv-clear { min-height: 32px; padding: 4px 12px; }
+}
+
+/* ==========================================================================
+   Products polish (31 Dec 2026 preview): simpler product cards on the Products and brand pages.
+   Model and SKU stay on the product page (and search by SKU still works); WhatsApp stays in the header,
+   the phone bar and the product page.
+   ========================================================================== */
+.pcx .pcx-code, .pcx .pcx-wa { display: none; }
+.pcx .pcx-title { margin-bottom: 6px; }
+.pcx .pcx-specs { margin-top: 2px; }
+
+/* ==========================================================================
+   Specifications tidy (31 Dec 2026 preview): only confirmed details are listed, no "Details pending" rows.
+   Cards in a row share one height; a product with identification only gets one full-width card,
+   its rows laid out in two columns so there is no empty half.
+   ========================================================================== */
+@media (min-width: 760px) {
+  .pdx-spec-grid { align-items: stretch; }
+  .pdx-spec-grid.is-single { grid-template-columns: 1fr; }
+  .pdx-spec-grid.is-single .pdx-spec tbody { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .pdx-spec-grid.is-single .pdx-spec tr { display: grid; grid-template-columns: 42% 1fr; border-bottom: 1px solid var(--line); }
+  .pdx-spec-grid.is-single .pdx-spec th, .pdx-spec-grid.is-single .pdx-spec td { width: auto; border-bottom: 0; }
+  .pdx-spec-grid.is-single .pdx-spec tr:nth-last-child(-n+2):nth-child(odd),
+  .pdx-spec-grid.is-single .pdx-spec tr:last-child { border-bottom: 0; }
+}
+.pdx-spec-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 16px; padding: 14px 16px;
+  background: #f4f7f5; border: 1px solid var(--line); color: var(--green-900); font-size: .9rem; }
+.pdx-spec-note span:first-child { font-weight: 700; margin-inline-end: 4px; }
+
+/* ==========================================================================
+   Responsive polish (31 Dec 2026 preview): phone, tablet and small-laptop spacing and alignment.
+   ========================================================================== */
+/* small laptops and iPads held sideways (900–1279px): give the search box room.
+   "Request a quote" stays in the menu bar; the header button returns at 1280px. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .header-row { gap: 20px; }
+  .header-quote { display: none !important; }
+  .header-search { max-width: none; }
+}
+
+/* homepage: "View all" sits on the same line as each section title */
+.tb-head > div, .qs2-head > div { flex: 1 1 0; min-width: 0; }
+.tb-head, .qs2-head { flex-wrap: nowrap; align-items: center; }
+[data-page="home"] .section-head { flex-wrap: nowrap; }
+[data-page="home"] .section-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+[data-page="home"] .section-head > .link-arrow, [data-page="home"] .section-head > .na-tools { flex: none; }
+
+@media (max-width: 767px) {
+  /* Discover: swipe to move; only the pause button stays, beside the title */
+  [data-page="home"] .dc-sec .section-head { position: relative; align-items: flex-start; }
+  [data-page="home"] .dc-sec .section-head > div:first-child { padding-inline-end: 52px; }
+  .dc-sec .car-controls { position: absolute; inset-inline-end: 0; top: 0; }
+  .dc-sec .car-controls #dc-prev, .dc-sec .car-controls #dc-next { display: none; }
+  [data-page="home"] .section-head .section-desc { font-size: .9rem; }
+}
+
+@media (max-width: 639px) {
+  /* product page: short breadcrumb (the product name is the heading right below) */
+  .pdx-crumbs { flex-wrap: wrap; overflow: visible; row-gap: 4px; }
+  .pdx-crumbs .crumb-current, .pdx-crumbs > span[aria-hidden]:nth-last-child(2) { display: none; }
+  /* Model / SKU / Model ID: equal boxes in two columns */
+  .pdx-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .pdx-codes div { justify-content: flex-start; min-width: 0; padding: 6px 10px; font-size: .8rem; }
+  .pdx-codes dd { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Products and brand pages: one clear button per card; tapping the photo or name opens the product */
+  .pcx .pcx-view { display: none; }
+  .pcx .pcx-acts { grid-template-columns: 1fr; }
+  .pcx .pcx-enq { width: 100%; }
+  .pcx .pcx-price { padding-top: 8px; }
+}
+/* hero: keep the text clear of the product photo on small laptops */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hb-slide:not(.hbx-4) .hb-copy { padding-inline-end: 32px; }
 }

@@ -1,5 +1,5 @@
-import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261230specs3";
-import { siteMap, parseTitle } from "../discovery.js?v=20261230specs3";
+import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261231resp1";
+import { siteMap, parseTitle } from "../discovery.js?v=20261231resp1";
 
 // Homepage (refined 28 Dec 2026; audit improvements 29 Dec 2026: Whitefield Picks merged into Discover as a tab,
 // duplicate Featured brands strip removed, Explore by interest links to product lines instead of categories). Every product shown here is a real catalogue record with its own photo;
@@ -48,7 +48,17 @@ const BRAND_LABEL = { Honor: "HONOR", Asus: "ASUS" };
 // Explore Our Brands: popular brands shown right under the banner (all have products and a brand page).
 const TOP_BRANDS = ["Apple", "Samsung", "Sony", "HP", "Lenovo", "JBL", "Honor", "Canon", "Fujifilm", "DJI", "Dyson", "Nikon"];
 const HERO_MS = 5000;   // banner: time between automatic slides
-const NEW_COUNT = 8;    // New arrivals
+const NEW_COUNT = 10;   // New arrivals
+const SB_COUNT = 8;     // Shop by brand: products per brand
+// Shop by brand: hand-picked headline products per tab (real catalogue records with photos; any SKU already shown in
+// another homepage section is skipped automatically). Samsung is not a tab: its product photos are not live yet.
+const SHOP_BY_BRAND = {
+  Apple: ["W10735", "W10447", "W10480", "W10044", "W10475", "W10022", "W10619", "W10007", "W10698", "W10494"],
+  Sony: ["W10552", "W10517", "W10532", "W10390", "W10417", "W10535", "W10630", "W10549", "W10388", "W10529"],
+  JBL: ["W10213", "W10219", "W10241", "W10521", "W10238", "W10228", "W10225", "W10681", "W10689", "W10686"],
+  Fujifilm: ["W10156", "W10530", "W10160", "W10176", "W10178", "W10165", "W10181", "W10542", "W10543", "W10715", "W10652", "W10158", "W10540", "W10655", "W10716"],
+};
+const RECENT_KEY = "wf-recent"; // Recently viewed (product.js writes it)
 const AUTO_MS = 3500;   // Discover carousel auto-move
 const RESUME_MS = 6000; // carousel waits this long after the visitor scrolls it
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -95,36 +105,85 @@ export async function init() {
     </div></li>`;
   }).join("");
 
-  // ----- New arrivals (compact horizontal cards), never repeating a product shown in another section
+  // ----- New arrivals (31 Dec 2026: moved up under Shop by Category, with full-size photo cards like Discover),
+  // never repeating a product shown in another section
   const used = new Set([...QUICK.map((q) => q.sku), ...DISCOVER, ...TILES.flatMap((t) => t.skus), ...PICKS]); // nothing shown twice
   const na = document.getElementById("na-track");
-  na.innerHTML = newArrivals(products, used).map((p, i, a) => `<li class="car-item" aria-label="${i + 1} of ${a.length}"><article class="nax">
-    <a class="nax-media" href="${productUrl(p)}" tabindex="-1" aria-hidden="true"><span class="na-badge">New</span>${imageHTML(p, { size: 200 })}</a>
-    <div class="nax-body"><span class="card-brand">${esc(p.brand)}</span><h3 class="nax-title"><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
-      <div class="nax-acts"><a class="nax-link" href="${productUrl(p)}">View product</a><a class="nax-link nax-enq" href="${enquire(p)}">Enquire now</a></div></div>
+  const naList = newArrivals(products, used);
+  na.innerHTML = naList.map((p, i, a) => `<li class="car-item" aria-label="${i + 1} of ${a.length}"><article class="dcx nab">
+    <a class="dcx-media" href="${productUrl(p)}" tabindex="-1" aria-hidden="true"><span class="na-badge">New</span>${imageHTML(p, { size: 300 })}</a>
+    <span class="card-brand">${esc(p.brand)}</span><h3 class="dcx-title"><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
+    <div class="dcx-acts"><a class="btn btn-light btn-sm" href="${productUrl(p)}">View product</a><a class="btn btn-green btn-sm" href="${enquire(p)}">Enquire now</a></div>
   </article></li>`).join("");
   initTrack(na, "na-prev", "na-next");
+
+  // ----- Shop by brand (31 Dec 2026): Apple / Sony / JBL / Fujifilm tabs, 8 hand-picked products each,
+  // never repeating a product shown elsewhere on the page
+  { const taken = new Set([...used, ...naList.map((p) => p.sku)]);
+    const brandPath = new Map(siteMap(products).map((b) => [b.brand, b.path]));
+    const track = document.getElementById("sb-track"), all = document.getElementById("sb-all");
+    const tabs = [...document.querySelectorAll(".sb-tab")];
+    let ctl;
+    const show = (brand) => {
+      const list = (SHOP_BY_BRAND[brand] ?? []).map((k) => bySku.get(k)).filter((p) => p?.image && !taken.has(p.sku)).slice(0, SB_COUNT);
+      track.innerHTML = list.map((p, i, a) => cardHTML(p, i, a.length)).join("");
+      all.href = brandPath.get(brand) ?? "brands.html";
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.brand === brand)));
+      track.scrollTo({ left: 0 });
+      ctl?.update();
+    };
+    show(tabs[0].dataset.brand);
+    ctl = initTrack(track, "sb-prev", "sb-next");
+    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.brand))); }
+
+  // ----- Recently viewed (31 Dec 2026): products this visitor opened, newest first, kept only in this browser
+  // (localStorage "wf-recent", written by the product page). Hidden when there is nothing to show; Clear empties it.
+  { const sec = document.getElementById("recently-viewed"), track = document.getElementById("rv-track");
+    let skus = [];
+    try { skus = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch { skus = []; }
+    const list = (Array.isArray(skus) ? skus : []).map((s) => bySku.get(s)).filter(Boolean).slice(0, 10);
+    if (list.length) {
+      track.innerHTML = list.map((p, i, a) => cardHTML(p, i, a.length)).join("");
+      sec.hidden = false;
+      initTrack(track, "rv-prev", "rv-next");
+      document.getElementById("rv-clear").addEventListener("click", () => {
+        try { localStorage.removeItem(RECENT_KEY); } catch { /* storage blocked */ }
+        sec.hidden = true; track.innerHTML = "";
+      });
+    } }
 
   initReveal();
 }
 
 // ----- New arrivals: newest SKUs first, one per model family (colours, storage sizes and Pro / Pro Max of one phone count once),
 // photographed products only, skipping products already shown elsewhere on the page.
+const skuNum = (p) => parseInt(p.sku.slice(1), 10) || 0;
 function newArrivals(products, used) {
-  const num = (p) => parseInt(p.sku.slice(1), 10) || 0;
-  const family = (p) => {
-    const a = parseTitle(p); let k = p.name.toLowerCase();
-    [a.colour, a.storage].filter(Boolean).forEach((v) => { k = k.replace(String(v).toLowerCase(), ""); });
-    k = k.replace(/\b(black|white|blue|green|grey|gray|pink|red|squad|teal|silver|gold|purple|orange|beige|camo|navy|burgundy|glacier)\b/g, "").replace(/\b(max|\d+\s?(gb|tb))\b/g, "");
-    return `${p.brand}|${k.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim()}`;
-  };
-  const seen = new Set(products.filter((p) => used.has(p.sku)).map(family)), list = []; // families already shown elsewhere count as seen
-  for (const p of [...products].sort((a, b) => num(b) - num(a))) {
+  return pickFamilies(products, used, NEW_COUNT, (a, b) => skuNum(b) - skuNum(a));
+}
+function familyKey(p) {
+  const a = parseTitle(p); let k = p.name.toLowerCase();
+  [a.colour, a.storage].filter(Boolean).forEach((v) => { k = k.replace(String(v).toLowerCase(), ""); });
+  k = k.replace(/\b(black|white|blue|green|grey|gray|pink|red|squad|teal|silver|gold|purple|orange|beige|camo|navy|burgundy|glacier)\b/g, "").replace(/\b(max|\d+\s?(gb|tb))\b/g, "");
+  return `${p.brand}|${k.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim()}`;
+}
+// Photographed products in the given order, one per model family, skipping SKUs in `used` (and their families).
+function pickFamilies(products, used, count, order) {
+  const seen = new Set(products.filter((p) => used.has(p.sku)).map(familyKey)), list = [];
+  for (const p of [...products].sort(order)) {
     if (!p.image || used.has(p.sku)) continue;
-    const k = family(p); if (seen.has(k)) continue;
-    seen.add(k); list.push(p); if (list.length >= NEW_COUNT) break;
+    const k = familyKey(p); if (seen.has(k)) continue;
+    seen.add(k); list.push(p); if (list.length >= count) break;
   }
   return list;
+}
+// Product card used by Shop by brand and Recently viewed (same design as Discover).
+function cardHTML(p, i, n) {
+  return `<li class="car-item" aria-label="${i + 1} of ${n}"><article class="dcx">
+    <a class="dcx-media" href="${productUrl(p)}" tabindex="-1" aria-hidden="true">${imageHTML(p, { size: 300 })}</a>
+    <span class="card-brand">${esc(p.brand)}</span><h3 class="dcx-title"><a href="${productUrl(p)}">${esc(p.name)}</a></h3>
+    <div class="dcx-acts"><a class="btn btn-light btn-sm" href="${productUrl(p)}">View product</a><a class="btn btn-green btn-sm" href="${enquire(p)}">Enquire now</a></div>
+  </article></li>`;
 }
 
 // ----- A scrollable row with Previous / Next buttons (native swipe on touch screens).
@@ -202,7 +261,7 @@ function initHero() {
 // ----- Discover carousel: category tabs, native scrolling (swipe on touch), arrows, gentle auto-advance with a Pause button.
 function initDiscover(track) {
   const items = [...track.children];
-  const tabs = [...document.querySelectorAll(".dc-tab")];
+  const tabs = [...document.querySelectorAll(".dc-sec .dc-tab")];
   const pause = document.getElementById("dc-pause");
   const { go, update } = initTrack(track, "dc-prev", "dc-next");
   const label = () => { const shown = items.filter((li) => !li.hidden); shown.forEach((li, k) => li.setAttribute("aria-label", `${k + 1} / ${shown.length}`)); };

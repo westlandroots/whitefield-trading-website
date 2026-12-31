@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261230specs3">
+<link rel="stylesheet" href="css/styles.css?v=20261231resp1">
 </head>
 <body data-page="home">
 
@@ -229,7 +229,7 @@
     <div class="tb-panel">
       <div class="tb-head">
         <div><h2 id="tb-h" class="tb-h">Explore Our Brands</h2><p class="tb-sub">Find your favourite brands.</p></div>
-        <a class="link-arrow tb-all" href="brands.html"><span>View all brands</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link-arrow tb-all" href="brands.html" aria-label="View all brands"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="tb-grid" id="tb-grid" aria-label="Popular brands"></ul>
     </div>
@@ -240,10 +240,29 @@
   <div class="container">
     <div class="qs2-head">
       <div><h2 id="qs-h" class="qs2-h">Shop by Category</h2><p class="tb-sub">Find what you're looking for.</p></div>
-      <a class="link-arrow" href="products.html"><span>View all products</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" href="products.html" aria-label="View all products"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="qs-strip qs2-grid" id="qs-strip" aria-label="Categories"></ul>
     <p class="hsearch-pop qs-pop"><span>Popular:</span> <a href="products.html?q=iPhone%2018%20Pro">iPhone 18 Pro</a> <a href="products.html?q=S26%20Ultra">Galaxy S26 Ultra</a> <a href="products.html?q=PS5">PS5</a> <a href="products.html?q=Osmo%20Pocket">Osmo Pocket</a> <a href="products.html?q=JBL%20Flip">JBL Flip</a> <a href="products.html?q=MacBook">MacBook</a></p>
+  </div>
+</section>
+
+<section class="section na-sec" id="new-arrivals" aria-labelledby="na-h">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Just added</p>
+        <h2 id="na-h">New arrivals</h2>
+      </div>
+      <div class="na-tools">
+        <a class="link-arrow" href="products.html"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="car-controls">
+          <button type="button" class="car-btn" id="na-prev" aria-label="Previous products"><svg class="i car-flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="car-btn" id="na-next" aria-label="Next products"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="carousel"><ul id="na-track" class="car-track na-track na-big" aria-label="New arrivals"></ul></div>
   </div>
 </section>
 
@@ -275,22 +294,25 @@
   </div>
 </section>
 
-<section class="section na-sec" id="new-arrivals" aria-labelledby="na-h">
+<section class="section sb-sec" aria-labelledby="sb-h">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow dark">Just added</p>
-        <h2 id="na-h">New arrivals</h2>
+        <p class="eyebrow dark">Brands</p>
+        <h2 id="sb-h">Shop by brand</h2>
       </div>
       <div class="na-tools">
-        <a class="link-arrow" href="products.html"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <div class="car-controls">
-          <button type="button" class="car-btn" id="na-prev" aria-label="Previous products"><svg class="i car-flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button type="button" class="car-btn" id="na-next" aria-label="Next products"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
+        <a class="link-arrow" id="sb-all" href="brand-apple.html"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="car-controls"><button type="button" class="car-btn" id="sb-prev" aria-label="Previous products"><svg class="i car-flip" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="car-btn" id="sb-next" aria-label="Next products"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
       </div>
     </div>
-    <div class="carousel"><ul id="na-track" class="car-track na-track na-compact" aria-label="New arrivals"></ul></div>
+    <div class="dc-tabs sb-tabs" role="group" aria-label="Choose a brand">
+      <button type="button" class="dc-tab sb-tab" data-brand="Apple" aria-pressed="true" data-i18n-skip>Apple</button>
+      <button type="button" class="dc-tab sb-tab" data-brand="Sony" aria-pressed="false" data-i18n-skip>Sony</button>
+      <button type="button" class="dc-tab sb-tab" data-brand="JBL" aria-pressed="false" data-i18n-skip>JBL</button>
+      <button type="button" class="dc-tab sb-tab" data-brand="Fujifilm" aria-pressed="false" data-i18n-skip>Fujifilm</button>
+    </div>
+    <div class="carousel"><ul id="sb-track" class="car-track na-big sb-track" aria-label="Products from the chosen brand"></ul></div>
   </div>
 </section>
 
@@ -302,85 +324,39 @@
         <h2 id="ct-h">Explore by interest</h2>
         <p class="section-desc">Start from a product line. Each link opens that range in our catalogue.</p>
       </div>
-      <a class="link-arrow" href="products.html"><span>View all products</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link-arrow" href="products.html" aria-label="View all products"><span>View all</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="ct-grid" id="ct-grid"></ul>
   </div>
 </section>
 
-<section class="section wh-sec" aria-labelledby="why-h">
-  <div class="container wh-grid">
-    <div class="wh-main">
-      <p class="eyebrow">Genuine products &middot; UAE supply</p>
-      <h2 id="why-h">Why choose Whitefield?</h2>
-      <p class="section-desc">Electronics trading from Deira, Dubai, for retail and business customers across the UAE.</p>
-      <ul class="wh-points">
-          <li> <span class="why-icon"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></span> <div class="why-text"> <h3>Broad product selection</h3> <p>Phones, laptops, tablets, cameras, audio, gaming and home electronics in one catalogue.</p> </div> </li>
-          <li> <span class="why-icon"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span> <div class="why-text"> <h3>Multiple leading brands</h3> <p>Apple, Samsung, Sony, JBL, Fujifilm, DJI and more. Each product page lists the model number and SKU.</p> </div> </li>
-          <li> <span class="why-icon"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></span> <div class="why-text"> <h3>Help with your enquiry</h3> <p>Send one SKU or a full list and we'll reply with price and availability.</p> </div> </li>
-          <li> <span class="why-icon"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span> <div class="why-text"> <h3>Business enquiry support</h3> <p>Companies and resellers can send product lists and quantities through our enquiry form or WhatsApp.</p> </div> </li>
-      </ul>
+<section class="section rv-sec" id="recently-viewed" aria-labelledby="rv-h" hidden>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">Your history</p>
+        <h2 id="rv-h">Recently viewed</h2>
+      </div>
+      <div class="na-tools">
+        <button type="button" class="rv-clear" id="rv-clear">Clear</button>
+        <div class="car-controls"><button type="button" class="car-btn" id="rv-prev" aria-label="Previous products"><svg class="i car-flip" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="car-btn" id="rv-next" aria-label="Next products"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </div>
     </div>
-    <div class="wh-how" role="region" aria-labelledby="b2b-h">
-      <p class="eyebrow dark">How it works</p>
-      <h2 id="b2b-h">Enquire in three simple steps</h2>
-      <p class="wh-how-desc">Whitefield is an enquiry catalogue. There's no online checkout or payment: our team replies to you directly.</p>
-      <ol class="wh-steps">
-          <li><span class="wh-n" aria-hidden="true">1</span><div><h3>Explore the catalogue</h3><p>Browse by category or brand, or search by product name, model or SKU.</p></div></li>
-          <li><span class="wh-n" aria-hidden="true">2</span><div><h3>Send your enquiry</h3><p>Use Request a quote or WhatsApp on any product, and add the quantity you need.</p></div></li>
-          <li><span class="wh-n" aria-hidden="true">3</span><div><h3>Connect with the Whitefield team</h3><p>We reply with price and availability by email, phone or WhatsApp.</p></div></li>
-      </ol>
-    </div>
+    <div class="carousel"><ul id="rv-track" class="car-track na-big rv-track" aria-label="Recently viewed products"></ul></div>
   </div>
 </section>
 
-<section class="enq-sec" id="enquiries" aria-labelledby="enq-h">
+<section class="biz-strip" aria-labelledby="bz-h">
   <div class="container">
-    <div class="enq-panel">
-      <div class="enq-head">
-        <div class="enq-intro">
-          <p class="eyebrow">Enquiries &amp; business supply</p>
-          <h2 id="enq-h">How can we help you?</h2>
-          <p class="enq-lead">From a single product to a full list for your business, tell us what you need. Our team replies with price and availability.</p>
-        </div>
-        <div class="enq-cta">
-          <a class="btn btn-gold btn-lg" href="contact.html#enquiry-form">Request a quote <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-outline btn-lg" href="https://wa.me/971589196300?text=Hello%20Whitefield%20Trading%2C%20I%27d%20like%20to%20make%20a%20product%20enquiry.%0AProduct%20%2F%20model%20%2F%20SKU%3A%20%0AQuantity%3A%20" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp enquiry</a>
-        </div>
+    <div class="bz-in">
+      <span class="bz-ico" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg></span>
+      <div class="bz-copy">
+        <h2 id="bz-h">Buying for your business?</h2>
+        <p>Send us your product list and quantities. Our team replies with price and availability.</p>
       </div>
-      <ul class="enq-grid" aria-label="Enquiry types">
-        <li class="enq-card">
-          <span class="enq-ico" aria-hidden="true"><svg class="i"><use href="#i-mobiles"/></svg></span>
-          <span class="enq-tag">For personal purchases</span>
-          <h3>Individual Product Enquiry</h3>
-          <p>Tell us which product you are interested in and how we can reach you.</p>
-          <a class="enq-go" href="contact.html?type=individual#enquiry-form">Product enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </li>
-        <li class="enq-card enq-card-biz">
-          <span class="enq-ico" aria-hidden="true"><svg class="i"><use href="#i-box"/></svg></span>
-          <span class="enq-tag">For companies and resellers</span>
-          <h3>Business / Bulk Enquiry</h3>
-          <p>List the products or categories and the quantities you need. Our team will reply with prices and availability.</p>
-          <div class="enq-acts">
-            <a class="enq-go" href="contact.html?type=business#enquiry-form">Business enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="enq-wa" href="https://wa.me/971589196300?text=Hello%20Whitefield%20Trading%2C%20I%27d%20like%20to%20make%20a%20business%20enquiry.%0ACompany%3A%20%0AProducts%20and%20quantities%3A%20" target="_blank" rel="noopener" aria-label="Business enquiry on WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-          </div>
-        </li>
-        <li class="enq-card">
-          <span class="enq-ico" aria-hidden="true"><svg class="i"><use href="#i-mail"/></svg></span>
-          <span class="enq-tag">Any other question</span>
-          <h3>General Enquiry</h3>
-          <p>Ask us anything about Whitefield Trading or our products.</p>
-          <a class="enq-go" href="contact.html?type=general#enquiry-form">General enquiry <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </li>
-      </ul>
-      <div class="enq-speak">
-        <p class="enq-speak-h">Prefer to speak with us?</p>
-        <ul class="enq-speak-list">
-          <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Telephone:</span><a href="tel:+97144513999">+971 4 451 3999</a></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-mobiles"/></svg><span>Mobile:</span><a href="tel:+971589196300">+971 58 919 6300</a></li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:sales@whitefieldtrading.com">sales@whitefieldtrading.com</a></li>
-        </ul>
+      <div class="bz-acts">
+        <a class="btn btn-gold" href="contact.html?type=business#enquiry-form">Request a quote <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline" href="https://wa.me/971589196300?text=Hello%20Whitefield%20Trading%2C%20I%27d%20like%20to%20make%20a%20business%20enquiry.%0ACompany%3A%20%0AProducts%20and%20quantities%3A%20" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
       </div>
     </div>
   </div>
@@ -447,6 +423,6 @@
   <a class="btn btn-light" href="tel:+97144513999"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
 </div>
 
-<script type="module" src="js/app.js?v=20261230specs3"></script>
+<script type="module" src="js/app.js?v=20261231resp1"></script>
 </body>
 </html>
