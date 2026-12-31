@@ -1,7 +1,7 @@
 // Runs on every page: language (English / Arabic), header behaviour, then loads the page-specific module (js/pages/<data-page>.js).
-import { initI18n } from "./i18n.js?v=20261231resp1";
-import { initMegaMenu } from "./megamenu.js?v=20261231resp1";
-import { initSearchSuggest } from "./search-suggest.js?v=20261231resp1";
+import { initI18n } from "./i18n.js?v=20261231brand2";
+import { initMegaMenu } from "./megamenu.js?v=20261231brand2";
+import { initSearchSuggest } from "./search-suggest.js?v=20261231brand2";
 initI18n();
 const page = document.body.dataset.page;
 

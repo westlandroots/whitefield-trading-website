@@ -2,10 +2,10 @@
 // the static <sku>.html pages carry data-sku on <html>; product.html?sku= also works.
 // Everything shown comes from data/products.json and the approved descriptions in data/ai_content.json.
 // Nothing is invented: no prices, stock, ratings, delivery or warranty claims; missing details are simply left out (31 Dec 2026) and every page ends with the same "Need more details?" line.
-import { loadCatalog, imageHTML, whatsappLink, esc, productUrl, tierRank } from "../catalog.js?v=20261231resp1";
-import { CONFIG } from "../config.js?v=20261231resp1";
-import { specRows, variantsOf, swatch, groupOf, groupInfo, siteMap, parseTitle, keySpecs } from "../discovery.js?v=20261231resp1";
-import { familyOf, shortName } from "../families.js?v=20261231resp1";
+import { loadCatalog, imageHTML, whatsappLink, esc, productUrl, tierRank } from "../catalog.js?v=20261231brand2";
+import { CONFIG } from "../config.js?v=20261231brand2";
+import { specRows, variantsOf, swatch, groupOf, groupInfo, siteMap, parseTitle, keySpecs } from "../discovery.js?v=20261231brand2";
+import { familyOf, shortName } from "../families.js?v=20261231brand2";
 
 const $ = (id) => document.getElementById(id);
 const icon = (name) => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;

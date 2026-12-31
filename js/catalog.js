@@ -1,5 +1,5 @@
 // Shared catalogue helpers: data loading, search, product cards, WhatsApp links.
-import { CONFIG } from './config.js?v=20261231resp1';
+import { CONFIG } from './config.js?v=20261231brand2';
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

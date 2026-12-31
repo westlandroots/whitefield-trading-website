@@ -3,9 +3,9 @@
 //  - If CONFIG.formEndpoint is set (e.g. a Formspree URL) the enquiry is POSTed there.
 //  - Otherwise "Send enquiry" opens the visitor's email app with the enquiry filled in (mailto),
 //    and "Send on WhatsApp instead" opens WhatsApp with the same text. Nothing is sent until the visitor presses Send there.
-import { CONFIG } from "../config.js?v=20261231resp1";
-import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261231resp1";
-import { t } from "../i18n.js?v=20261231resp1";
+import { CONFIG } from "../config.js?v=20261231brand2";
+import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261231brand2";
+import { t } from "../i18n.js?v=20261231brand2";
 
 const MAX_ITEMS = 10;
 const TYPES = ["individual", "business", "general"];

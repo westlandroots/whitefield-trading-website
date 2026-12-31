@@ -1,5 +1,5 @@
-import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261231resp1";
-import { siteMap, parseTitle } from "../discovery.js?v=20261231resp1";
+import { loadCatalog, esc, imageHTML, productUrl } from "../catalog.js?v=20261231brand2";
+import { siteMap, parseTitle } from "../discovery.js?v=20261231brand2";
 
 // Homepage (refined 28 Dec 2026; audit improvements 29 Dec 2026: Whitefield Picks merged into Discover as a tab,
 // duplicate Featured brands strip removed, Explore by interest links to product lines instead of categories). Every product shown here is a real catalogue record with its own photo;

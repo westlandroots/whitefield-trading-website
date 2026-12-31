@@ -1,9 +1,9 @@
 // Brand landing pages, range pages and series pages. The static page carries data-brand / data-range / data-series on <html>.
 // brands.html (data-brand="all") is the brand directory: featured brands, search, A to Z and logo cards.
-import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261231resp1";
-import { CONFIG } from "../config.js?v=20261231resp1";
-import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261231resp1";
-import { BRAND_AR } from "../i18n-ar.js?v=20261231resp1";
+import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261231brand2";
+import { CONFIG } from "../config.js?v=20261231brand2";
+import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261231brand2";
+import { BRAND_AR } from "../i18n-ar.js?v=20261231brand2";
 
 const MAIN = ["Apple", "Sony", "JBL", "Fujifilm", "HP", "DJI", "Anker", "SanDisk", "Samsung", "Canon", "Nikon"];
 // A real catalogue photo for a range tile where the first product with a photo is not the best picture (brand|range: SKU).
@@ -13,6 +13,10 @@ const BRAND_LOGO_FILES = { Apple: "apple", Samsung: "samsung", Sony: "sony", JBL
   Dyson: "dyson", Canon: "canon", Nikon: "nikon", DJI: "dji", Anker: "anker", Panasonic: "panasonic", Philips: "philips", Xbox: "xbox", Braun: "braun",
   "BLACK+DECKER": "black-and-decker", Asus: "asus", Microsoft: "microsoft", SanDisk: "sandisk", Motorola: "motorola", Karcher: "karcher", Nespresso: "nespresso" };
 const BRAND_LABEL = { Honor: "HONOR", Asus: "ASUS" };
+// order of the "Shop brands by category" panels on brands.html
+const CAT_ORDER = ["mobiles", "computers", "tablets", "audio", "cameras", "camera-accessories", "gaming", "home-lifestyle", "storage-office"];
+// short names for the category tabs on brands.html, so all tabs fit on one line on a laptop
+const TAB_NAME = { mobiles: "Mobiles", computers: "Laptops", "camera-accessories": "Camera accessories", "home-lifestyle": "Home & Lifestyle", "storage-office": "Storage & Office" };
 const FEATURED_COUNT = 6; // brands with the widest range in the catalogue (by product count, not by popularity)
 const BRIEF_ICON = `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>`;
 const icon = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -24,9 +28,11 @@ const BIZ_HREF = "contact.html?type=business#enquiry-form";
 // "Mac · iPad": each name in its own element so it can be translated on its own
 const dotList = (a) => a.map((x) => `<span>${esc(x)}</span>`).join('<span aria-hidden="true"> · </span>');
 let BRAND = "";
+let products_ = [];
 
 export async function init() {
   const { products, categories } = await loadCatalog();
+  products_ = products;
   const map = siteMap(products);
   const ds = document.documentElement.dataset;
   if (ds.brand === "all") return allBrands(map, products, categories);
@@ -56,7 +62,14 @@ export async function init() {
   const scopeName = s ? `${b.brand} ${s.name}` : r ? `${b.brand} ${r.label}` : `${b.brand} products`;
   const waBrand = waText(`Hello Whitefield Trading, I'd like to enquire about ${scopeName}. Please share prices and availability.`);
   const logo = logoFile(b.brand);
-  const others = MAIN.map((n) => map.find((x) => x.brand === n)).filter((x) => x && x !== b).slice(0, 7);
+  // other brands: brands that share a category with this one come first, then the main brands
+  const myCats = [...new Set(b.products.map((p) => p.category))];
+  const shared = (x) => x.products.filter((p) => myCats.includes(p.category)).length;
+  const related = map.filter((x) => x !== b && shared(x)).sort((x, y) => shared(y) - shared(x));
+  const others = [...new Set([...related, ...MAIN.map((n) => map.find((x) => x.brand === n)).filter(Boolean)])].filter((x) => x !== b).slice(0, 7);
+  // small brands (a few products): show similar products from other brands in the same category, so the page does not end after one row
+  const moreCat = !r && !s && b.products.length <= 6 ? categories.find((c) => c.slug === myCats[0]) : null;
+  const moreList = moreCat ? mixBrands(products_.filter((p) => p.category === moreCat.slug && p.brand !== b.brand), 10) : [];
 
   root.innerHTML = `
   <section class="page-hero brand-hero bdx-hero bdx-hero-brand">
@@ -81,6 +94,10 @@ export async function init() {
     <div class="section-head"><div><p class="eyebrow dark">Explore the lineup</p><h2>${r ? `${esc(r.label)} lineup` : `The ${esc(b.brand)} lineup`}</h2></div></div>
     <ul class="lineup-grid">${lineup.map(seriesTile).join("")}</ul></div></section>` : ""}
   <section class="section brand-sec bdx-sec" id="products"><div class="container" id="listing"></div></section>
+  ${moreList.length ? `<section class="section brand-sec bdx-sec bdx-more-sec"><div class="container">
+    <div class="section-head"><div><p class="eyebrow dark">More to explore</p><h2><span>More in</span> <span>${esc(moreCat.name)}</span></h2><p class="section-desc">Similar products from other brands in our catalogue.</p></div>
+    <a class="link-arrow" href="products.html?category=${esc(moreCat.slug)}" aria-label="View all products"><span>View all</span> ${icon("arrow")}</a></div>
+    <ul class="bdx-pgrid">${moreList.map(cardHTML).join("")}</ul></div></section>` : ""}
   ${bizBand(scopeName, waBrand)}
   <section class="other-brands bdx-others"><div class="container"><div class="section-head"><div><p class="eyebrow dark">More brands</p><h2>Browse other brands</h2></div><a class="link-arrow" href="brands.html">View all brands ${icon("arrow")}</a></div>
     <ul class="bdx-grid bdx-grid-compact">${others.map((x) => brandCard(x)).join("")}<li><a class="bdx-card bdx-card-all" href="brands.html"><span class="bdx-all-text">All brands</span><span class="bdx-go">${icon("arrow")}</span></a></li></ul></div></section>`;
@@ -88,6 +105,16 @@ export async function init() {
   renderListing(document.getElementById("listing"), scope, s ? `${b.brand} ${s.name}` : r ? `${b.brand} ${r.label}` : `All ${b.brand} products`, showRanges ? b.ranges : null, b.brand);
 }
 
+// up to n products, taking one from each brand in turn so a single brand does not fill the row; current models and photos first
+function mixBrands(list, n) {
+  const byBrand = new Map();
+  list.slice().sort((x, y) => tierRank(x) - tierRank(y) || (!!y.image - !!x.image) || x.name.localeCompare(y.name, "en", { numeric: true }))
+    .forEach((p) => { if (!byBrand.has(p.brand)) byBrand.set(p.brand, []); byBrand.get(p.brand).push(p); });
+  const queues = [...byBrand.values()].sort((x, y) => (!!y[0].image - !!x[0].image) || y.length - x.length);
+  const out = [];
+  while (out.length < n && queues.some((q) => q.length)) queues.forEach((q) => { if (q.length && out.length < n) out.push(q.shift()); });
+  return out;
+}
 const pick = (list) => list.find((p) => p.image) ?? list[0];
 function media(p, ic) {
   return p.image ? `<img src="${esc(p.image)}" alt="" width="300" height="300" loading="lazy" decoding="async">`
@@ -235,14 +262,14 @@ function featuredCard(b) {
 }
 
 function allBrands(map, products, categories) {
+  // One clean directory: title, brand search and a logo row at the top; then a single grid of brand tiles with category tabs (simplified 31 Dec 2026)
   const brands = map.slice().sort((a, c) => norm(a.brand).localeCompare(norm(c.brand)));
-  // featured: the brands with the most products in the catalogue that have a logo file and at least 3 product photos to preview
-  const featured = map.filter((b) => logoFile(b.brand) && b.products.filter((p) => p.image).length >= 3).sort((a, c) => c.products.length - a.products.length).slice(0, FEATURED_COUNT);
-  const letters = [...new Set(brands.map((b) => letterOf(b.brand)))];
-  const cats = new Set(products.map((p) => p.category)).size;
+  const strip = map.filter((b) => logoFile(b.brand)).sort((a, c) => c.products.length - a.products.length).slice(0, 10);
+  const cats = CAT_ORDER.map((slug) => categories.find((c) => c.slug === slug)).filter((c) => c && products.some((p) => p.category === c.slug));
+  const inCat = (b, slug) => b.products.filter((p) => p.category === slug).length;
   const q0 = new URLSearchParams(location.search);
   let text = q0.get("q") ?? "";
-  let letter = letters.includes(q0.get("letter")) ? q0.get("letter") : "all";
+  let cat = cats.some((c) => c.slug === q0.get("cat")) ? q0.get("cat") : "all";
 
   document.getElementById("brand-root").innerHTML = `
   <section class="page-hero brand-hero bdx-hero"><div class="container bdx-hero-in">
@@ -257,14 +284,12 @@ function allBrands(map, products, categories) {
         <button type="button" class="bdx-clear" id="bdx-clear" aria-label="Clear search" hidden>${icon("close")}</button></div>
       <p class="bdx-search-hint">Brands filter as you type.</p>
     </form>
-  </div></section>
-  <section class="bdx-sec bdx-featured" id="bdx-featured"><div class="container">
-    <div class="section-head"><div><p class="eyebrow dark">Featured brands</p><h2>Brands with the widest range in our catalogue</h2></div></div>
-    <ul class="bdx-feat-grid">${featured.map(featuredCard).join("")}</ul>
-  </div></section>
-  <section class="bdx-sec bdx-dir" id="bdx-dir"><div class="container">
-    <div class="bdx-dir-head"><div><p class="eyebrow dark">Brand directory</p><h2>All brands A to Z</h2></div><p class="bdx-status" id="bdx-status" role="status"></p></div>
-    <nav class="bdx-az" aria-label="Browse brands by letter"><button type="button" data-l="all">All</button>${letters.map((l) => `<button type="button" data-l="${l}" aria-label="Brands starting with ${l}">${l}</button>`).join("")}</nav>
+  </div>
+  <div class="container"><ul class="bdx-strip" aria-label="Brands">${strip.map((b) => `<li><a href="${b.path}" aria-label="${esc(label(b.brand))}"><img src="${logoFile(b.brand)}" alt="" width="110" height="36" decoding="async"></a></li>`).join("")}</ul></div></section>
+  <section class="bdx-sec bdx-dir bdx-simple" id="bdx-dir"><div class="container">
+    <nav class="bdx-catbar" aria-label="Show brands by category"><button type="button" data-c="all">All brands</button>${cats.map((c) =>
+      `<button type="button" data-c="${esc(c.slug)}"><svg class="i" aria-hidden="true"><use href="#i-${esc(c.slug)}"/></svg><span>${esc(TAB_NAME[c.slug] ?? c.name)}</span></button>`).join("")}</nav>
+    <div class="bdx-dir-head"><h2 id="bdx-title"></h2><p class="bdx-status" id="bdx-status" role="status"></p></div>
     <div id="bdx-groups"></div>
   </div></section>
   ${bizBand("several brands", waText("Hello Whitefield Trading, I'd like to make a business enquiry. Please share prices and availability."))
@@ -276,33 +301,42 @@ function allBrands(map, products, categories) {
     const t = norm(text);
     const match = (b) => !t || norm(b.brand).includes(t) || norm(label(b.brand)).includes(t) || norm(BRAND_AR[b.brand] ?? "").includes(t);
     const starts = (b) => (t && norm(b.brand).startsWith(t) ? 0 : 1); // names that start with the search come first
-    const shown = brands.filter((b) => match(b) && (letter === "all" || letterOf(b.brand) === letter)).sort((a, c) => starts(a) - starts(c));
+    let shown = brands.filter((b) => match(b) && (cat === "all" || inCat(b, cat)));
+    // in a category, the brands with the most products there come first; "All brands" stays A to Z
+    shown = cat === "all" ? shown.sort((a, c) => starts(a) - starts(c)) : shown.sort((a, c) => starts(a) - starts(c) || inCat(c, cat) - inCat(a, cat) || norm(a.brand).localeCompare(norm(c.brand)));
+    $("bdx-title").textContent = cat === "all" ? "All brands" : cats.find((c) => c.slug === cat).name;
     $("bdx-groups").innerHTML = shown.length ? `<ul class="bdx-grid">${shown.map(brandCard).join("")}</ul>`
       : `<div class="bdx-none"><p class="bdx-none-title"><span>No brands match your search:</span> <span data-i18n-skip>${esc(text.trim())}</span></p><p>Check the spelling, or search all products for this name.</p>
         <div class="bdx-none-acts"><button type="button" class="btn btn-green" data-reset>Clear search</button><a class="btn btn-outline-green" href="products.html?q=${encodeURIComponent(text.trim())}">Search all products</a></div></div>`;
     $("bdx-status").textContent = ""; // no brand or product numbers are shown
-    document.querySelectorAll(".bdx-az [data-l]").forEach((x) => { const on = x.dataset.l === letter; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    document.querySelectorAll(".bdx-catbar [data-c]").forEach((x) => { const on = x.dataset.c === cat; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
     $("bdx-clear").hidden = !text;
-    $("bdx-featured").hidden = !!t || letter !== "all";
-    $("bdx-groups").querySelector("[data-reset]")?.addEventListener("click", () => { text = ""; input.value = ""; letter = "all"; save(); draw(); input.focus(); });
+    $("bdx-groups").querySelector("[data-reset]")?.addEventListener("click", () => { text = ""; input.value = ""; cat = "all"; save(); draw(); input.focus(); });
   };
   const save = () => {
     const p = new URLSearchParams();
     if (text.trim()) p.set("q", text.trim());
-    if (letter !== "all") p.set("letter", letter);
+    if (cat !== "all") p.set("cat", cat);
     const lang = new URLSearchParams(location.search).get("lang");
     if (lang) p.set("lang", lang);
     history.replaceState(null, "", location.pathname + (p.toString() ? `?${p}` : ""));
   };
-  input.addEventListener("input", () => { text = input.value; letter = "all"; save(); draw(); });
+  input.addEventListener("input", () => { text = input.value; cat = "all"; save(); draw(); });
   $("bdx-search").addEventListener("submit", (e) => { e.preventDefault(); $("bdx-dir").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   $("bdx-clear").addEventListener("click", () => { text = ""; input.value = ""; save(); draw(); input.focus(); });
-  document.querySelectorAll(".bdx-az [data-l]").forEach((x) => x.addEventListener("click", () => {
-    letter = x.dataset.l === letter ? "all" : x.dataset.l; text = ""; input.value = ""; save(); draw();
-    const top = $("bdx-dir").getBoundingClientRect().top;
-    if (top < 0) $("bdx-dir").scrollIntoView();
+  document.querySelectorAll(".bdx-catbar [data-c]").forEach((x) => x.addEventListener("click", () => {
+    cat = x.dataset.c; text = ""; input.value = ""; save(); draw();
+    if ($("bdx-dir").getBoundingClientRect().top < 0) $("bdx-dir").scrollIntoView();
+    x.scrollIntoView({ block: "nearest", inline: "nearest" });
   }));
   draw();
+  // the category tabs stay in view under the header while the brands scroll
+  const header = document.querySelector(".site-header"), bar = document.querySelector(".bdx-catbar");
+  const place = () => { if (header && bar) bar.style.top = `${Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + 8}px`; };
+  place();
+  addEventListener("scroll", place, { passive: true });
+  addEventListener("resize", place);
+  header?.addEventListener("transitionend", place);
 }
 
 // "A, B and C"

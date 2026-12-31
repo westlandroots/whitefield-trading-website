@@ -1,9 +1,9 @@
 // Products page (Page 2 redesign, demo 28 Dec 2026): category rail, live search with suggestions, filters read from the
 // catalogue (category, product type, brand, colour, model), sorting, premium product cards, Recently added, Shop by brand.
 // Everything shown is read from data/products.json: no invented counts, dates, stock or prices.
-import { loadCatalog, matchesQuery, relevance, esc, tierRank, imageHTML, productUrl, whatsappLink } from "../catalog.js?v=20261231resp1";
-import { siteMap, parseTitle, keySpecs, swatch } from "../discovery.js?v=20261231resp1";
-import { inGroup, groupLabel, familyOf, menuGroups, crossGroups } from "../families.js?v=20261231resp1";
+import { loadCatalog, matchesQuery, relevance, esc, tierRank, imageHTML, productUrl, whatsappLink } from "../catalog.js?v=20261231brand2";
+import { siteMap, parseTitle, keySpecs, swatch } from "../discovery.js?v=20261231brand2";
+import { inGroup, groupLabel, familyOf, menuGroups, crossGroups } from "../families.js?v=20261231brand2";
 
 const PAGE_SIZE = 24;
 const csv = (v) => (v ? v.split(",").map((s) => s.trim()).filter(Boolean) : []);

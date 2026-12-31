@@ -1,8 +1,8 @@
 // Header search suggestions (31 Dec 2026): as the visitor types (2+ letters), a list under the search box shows matching
 // brands, categories and up to 6 products from the catalogue, plus "See all results". Runs on every page.
 // Keyboard: Up / Down move through the list, Enter opens the highlighted item (or searches as before), Escape closes it.
-import { loadCatalog, esc, matchesQuery, relevance, tierRank, productUrl } from "./catalog.js?v=20261231resp1";
-import { siteMap } from "./discovery.js?v=20261231resp1";
+import { loadCatalog, esc, matchesQuery, relevance, tierRank, productUrl } from "./catalog.js?v=20261231brand2";
+import { siteMap } from "./discovery.js?v=20261231brand2";
 
 const MAX_PRODUCTS = 6, MAX_BRANDS = 3, MAX_CATS = 2;
 const fold = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9؀-ۿ]+/g, " ").trim();

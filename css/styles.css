@@ -2414,7 +2414,7 @@ html[lang="ar"] input::placeholder, html[lang="ar"] textarea::placeholder { font
 }
 
 /* =====================================================================
-   Homepage redesign demo (28 Dec 2026, v=20261231resp1). Homepage only:
+   Homepage redesign demo (28 Dec 2026, v=20261231brand2). Homepage only:
    header extras, banner controls, quick shop, discover, collection tiles,
    compact new arrivals, brand marquee, Whitefield Picks, business band.
    ===================================================================== */
@@ -4150,3 +4150,102 @@ body[data-page] .wf-foot .wf-dl dd a.wf-dir:hover { color: #fff; }
 @media (min-width: 900px) and (max-width: 1199px) {
   .hb-slide:not(.hbx-4) .hb-copy { padding-inline-end: 32px; }
 }
+
+/* ===== Brands page polish (31 Dec 2026 preview): logo strip, brands by category, neat name boxes, sticky A to Z, more on small brand pages ===== */
+.bdx-strip { display: flex; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.bdx-strip::-webkit-scrollbar { display: none; }
+.bdx-strip li { flex: 0 0 auto; }
+.bdx-strip a { display: grid; place-items: center; width: 112px; height: 52px; padding: 8px 14px; border-radius: 12px; background: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .14); transition: transform .2s, box-shadow .2s; }
+.bdx-strip a:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, .2); }
+.bdx-strip a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.bdx-strip img { max-width: 100%; max-height: 26px; width: auto; height: auto; object-fit: contain; }
+@media (min-width: 1200px) { .bdx-strip { justify-content: space-between; overflow: visible; } }
+@media (max-width: 639px) { .bdx-strip { margin-inline: -16px; padding-inline: 16px; } .bdx-strip a { width: 92px; height: 44px; } }
+
+/* every brand box white with a fine border; brands without a logo file show their name as a neat wordmark */
+.bdx-logo { background: #fff; border: 1px solid #ece7da; }
+.bdx-logo.is-text, .bdx-chip.is-text, .bdx-bh-logo.is-text { flex-direction: column; }
+.bdx-logo.is-text .bdx-wordmark, .bdx-chip.is-text .bdx-wordmark, .bdx-bh-logo.is-text .bdx-wordmark {
+  color: var(--green-900, #022a17); font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.15; }
+.bdx-logo.is-text .bdx-wordmark::after, .bdx-bh-logo.is-text .bdx-wordmark::after { content: ""; display: block; width: 22px; height: 2px; margin: 6px auto 0; border-radius: 2px; background: var(--gold); }
+.bdx-logo.is-text .bdx-wordmark { font-size: .98rem; }
+.bdx-bh-logo.is-text .bdx-wordmark { font-size: 1.05rem; }
+
+/* Shop brands by category */
+.bdx-bycat { padding-block: 8px 30px; }
+.bdx-catp-grid { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .bdx-catp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .bdx-catp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.bdx-catp { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.bdx-catp-head { display: flex; align-items: center; gap: 10px; }
+.bdx-catp-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: #f1f5f2; color: var(--green); }
+.bdx-catp-ic .i { width: 20px; height: 20px; }
+.bdx-catp h3 { flex: 1 1 auto; min-width: 0; margin: 0; color: var(--green); font-size: 1.02rem; }
+.bdx-catp-link { display: inline-flex; flex: none; align-items: center; gap: 4px; color: var(--green); font-size: .82rem; font-weight: 700; text-decoration: none; }
+.bdx-catp-link .i { width: 14px; height: 14px; }
+.bdx-catp-link:hover { color: var(--gold-600, #9a6a1c); }
+[dir="rtl"] .bdx-catp-link .i { transform: scaleX(-1); }
+.bdx-catp-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bdx-chip { display: grid; place-items: center; height: 56px; padding: 8px 10px; border: 1px solid #ece7da; border-radius: 12px; background: #fff; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.bdx-chip:hover { border-color: #d9cfb6; box-shadow: 0 8px 18px rgba(2, 42, 23, .08); }
+.bdx-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.bdx-chip img { max-width: 88%; max-height: 26px; width: auto; height: auto; object-fit: contain; }
+.bdx-chip.is-text .bdx-wordmark { font-size: .74rem; letter-spacing: .05em; }
+.bdx-catp-more { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.bdx-catp-more > span:first-child { font-weight: 700; color: var(--green); }
+.bdx-catp-more a { color: var(--green); text-decoration: none; }
+.bdx-catp-more a:hover { text-decoration: underline; }
+
+/* A to Z letters stay in view while the directory scrolls (top is set from the header height in brand.js) */
+.bdx-az { position: sticky; top: 8px; z-index: 6; box-shadow: 0 8px 20px rgba(2, 42, 23, .06); transition: top .25s ease; }
+@media (prefers-reduced-motion: reduce) { .bdx-az { transition: none; } }
+
+/* small brand pages: similar products from other brands */
+.bdx-more-sec { background: #f7f5ef; }
+.bdx-more-sec .section-head { flex-wrap: nowrap; align-items: flex-end; }
+.bdx-more-sec .section-head > div:first-child { flex: 1 1 auto; min-width: 0; }
+.bdx-more-sec .section-head > .link-arrow { flex: none; }
+.bdx-more-sec .section-desc { margin: 4px 0 0; }
+.bdx-chip.is-text .bdx-wordmark { font-size: .8rem; }
+/* "More in" rows always end full: 5 across x 2 on wide screens, 4 x 2 on tablets/small laptops, 2 x 3 on phones */
+@media (min-width: 1100px) { .bdx-more-sec .bdx-pgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 768px) and (max-width: 1099px) { .bdx-more-sec .bdx-pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .bdx-more-sec .bdx-pgrid > li:nth-child(n+9) { display: none; } }
+@media (max-width: 767px) { .bdx-more-sec .bdx-pgrid > li:nth-child(n+7) { display: none; } }
+.bdx-grid-compact .bdx-name { overflow: hidden; font-size: .88rem; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ===== Brands page simplified (31 Dec 2026 preview): one directory with category tabs instead of Featured + By category + A to Z ===== */
+.bdx-simple { padding-top: 26px; }
+.bdx-catbar { position: sticky; top: 8px; z-index: 6; display: flex; gap: 6px; margin: 0 0 18px; padding: 6px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 20px rgba(2, 42, 23, .06); scrollbar-width: none; transition: top .25s ease; }
+.bdx-catbar::-webkit-scrollbar { display: none; }
+.bdx-catbar button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--green); font: 700 .88rem var(--font); white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.bdx-catbar button .i { width: 17px; height: 17px; }
+.bdx-catbar button:hover { background: #f4f2ea; }
+.bdx-catbar button.is-on { background: var(--green); color: #fff; }
+.bdx-catbar button:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+@media (min-width: 1280px) { .bdx-catbar { justify-content: space-between; } }
+@media (prefers-reduced-motion: reduce) { .bdx-catbar { transition: none; } }
+.bdx-simple .bdx-dir-head { margin-bottom: 14px; }
+.bdx-simple .bdx-dir-head h2 { margin: 0; }
+/* brand tiles: logo and name only, centred, like a clean logo wall */
+@media (min-width: 1200px) { .bdx-simple .bdx-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.bdx-simple .bdx-card { align-items: stretch; padding: 8px 8px 12px; }
+.bdx-simple .bdx-logo { height: 84px; border: 0; background: transparent; }
+.bdx-simple .bdx-logo img { max-height: 40px; }
+.bdx-simple .bdx-meta { padding: 4px 6px 0; text-align: center; }
+.bdx-simple .bdx-name { font-size: .92rem; }
+.bdx-simple .bdx-cats-line, .bdx-simple .bdx-go { display: none; }
+.bdx-simple .bdx-card { border-color: #ece7da; }
+.bdx-simple .bdx-card:hover .bdx-name { color: var(--gold-600, #9a6a1c); }
+.bdx-catbar button .i { display: none; } /* text-only tabs: cleaner, and all fit on one line on a laptop */
+.bdx-catbar button { padding: 0 13px; }
+@media (max-width: 639px) {
+  /* phones: three small brand tiles per row, so the whole list is a short scroll */
+  .bdx-simple .bdx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .bdx-simple .bdx-card { padding: 6px 4px 9px; border-radius: 13px; }
+  .bdx-simple .bdx-logo { height: 54px; padding: 6px 8px; }
+  .bdx-simple .bdx-logo img { max-height: 28px; }
+  .bdx-simple .bdx-logo.is-text .bdx-wordmark { font-size: .74rem; letter-spacing: .04em; }
+  .bdx-simple .bdx-meta { padding: 2px 2px 0; }
+  .bdx-simple .bdx-name { overflow: hidden; font-size: .78rem; white-space: nowrap; text-overflow: ellipsis; }
+}
+.bdx-simple { scroll-margin-top: 70px; }
