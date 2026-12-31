@@ -1,6 +1,6 @@
 // Shared product card: brand pages, All products and Related products all use this one design.
-import { esc, imageHTML, productUrl, whatsappLink } from "./catalog.js?v=20261231brand2";
-import { keySpecs, shortDescription } from "./discovery.js?v=20261231brand2";
+import { esc, imageHTML, productUrl, whatsappLink } from "./catalog.js?v=20261231brand3";
+import { keySpecs, shortDescription } from "./discovery.js?v=20261231brand3";
 
 /** Photo, brand, name (2 lines), Model and SKU, up to 4 spec chips read from the title, one line of description,
  *  then Request a quote + WhatsApp. The whole card opens the product page. */

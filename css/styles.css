@@ -2414,7 +2414,7 @@ html[lang="ar"] input::placeholder, html[lang="ar"] textarea::placeholder { font
 }
 
 /* =====================================================================
-   Homepage redesign demo (28 Dec 2026, v=20261231brand2). Homepage only:
+   Homepage redesign demo (28 Dec 2026, v=20261231brand3). Homepage only:
    header extras, banner controls, quick shop, discover, collection tiles,
    compact new arrivals, brand marquee, Whitefield Picks, business band.
    ===================================================================== */
@@ -4249,3 +4249,70 @@ body[data-page] .wf-foot .wf-dl dd a.wf-dir:hover { color: #fff; }
   .bdx-simple .bdx-name { overflow: hidden; font-size: .78rem; white-space: nowrap; text-overflow: ellipsis; }
 }
 .bdx-simple { scroll-margin-top: 70px; }
+
+/* ===== Brand pages polish (31 Dec 2026 preview): big picture category cards (one row up to 5), newest products first ===== */
+.bdx-catcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .bdx-catcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .bdx-catcards { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 16px; } }
+/* brands with many categories: one sideways row of cards instead of several rows */
+.bdx-catcards.is-row { display: flex; gap: 14px; margin-inline: -4px; padding: 4px 4px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.bdx-catcards.is-row > li { flex: 0 0 calc((100% - 4 * 14px) / 5); scroll-snap-align: start; }
+@media (max-width: 1023px) { .bdx-catcards.is-row > li { flex-basis: calc((100% - 2 * 14px) / 3.3); } }
+@media (max-width: 639px) {
+  .bdx-catcards, .bdx-catcards.is-row { display: flex; gap: 10px; margin-inline: -16px; padding: 2px 16px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .bdx-catcards::-webkit-scrollbar { display: none; }
+  .bdx-catcards > li, .bdx-catcards.is-row > li { flex: 0 0 42%; scroll-snap-align: start; }
+}
+.bdx-cc { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #ece7da; border-radius: 18px; background: #fff; color: var(--green); text-decoration: none; transition: border-color .2s, box-shadow .25s, transform .25s; }
+.bdx-cc-media { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 14px; background: radial-gradient(circle at 50% 42%, #fff 0%, #f6f3ea 70%, #efeadc 100%); }
+.bdx-cc-media img { width: 88%; height: 88%; object-fit: contain; transition: transform .35s var(--ease, ease); }
+.bdx-cc-media.is-icon .range-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--gold-600, #9a6a1c); box-shadow: 0 6px 16px rgba(2, 42, 23, .08); }
+.bdx-cc-media.is-icon .range-icon .i { width: 30px; height: 30px; }
+.bdx-cc-name { padding: 12px 14px 0; font: 800 1.02rem/1.25 var(--font); }
+.bdx-cc-go { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; padding: 6px 14px 14px; color: var(--gold-600, #9a6a1c); font-size: .82rem; font-weight: 700; }
+.bdx-cc-go .i { width: 14px; height: 14px; transition: transform .2s; }
+[dir="rtl"] .bdx-cc-go .i { transform: scaleX(-1); }
+.bdx-cc:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .bdx-cc:hover { border-color: rgba(224, 169, 80, .8); box-shadow: 0 16px 34px rgba(2, 42, 23, .1); transform: translateY(-3px); }
+  .bdx-cc:hover .bdx-cc-media img { transform: scale(1.06); }
+  .bdx-cc:hover .bdx-cc-go .i { transform: translateX(3px); }
+  [dir="rtl"] .bdx-cc:hover .bdx-cc-go .i { transform: scaleX(-1) translateX(3px); }
+}
+@media (max-width: 639px) { .bdx-cc-name { padding: 10px 10px 0; font-size: .9rem; } .bdx-cc-go { padding: 4px 10px 12px; font-size: .78rem; } .bdx-cc-media { padding: 10px; } }
+@media (prefers-reduced-motion: reduce) { .bdx-cc, .bdx-cc-media img, .bdx-cc-go .i { transition: none; } }
+.bdx-cc-media { background: #fff; border-bottom: 1px solid #f0ebdf; }
+.bdx-cc { background: #fbfaf6; }
+@media (min-width: 900px) { .bdx-catcards { grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 14px; } .bdx-catcards.is-row > li { flex-basis: calc((100% - 4 * 14px) / 5); } }
+/* categories without a photo: a soft gold panel with a large icon instead of an empty white box */
+.bdx-cc-media.is-icon { background: linear-gradient(150deg, #fbf6ea, #f1e7cf); }
+.bdx-cc-media.is-icon .range-icon { width: 76px; height: 76px; }
+.bdx-cc-media.is-icon .range-icon .i { width: 36px; height: 36px; }
+/* every card's picture area is the same height, with or without a photo */
+.bdx-cc-media { position: relative; display: block; overflow: hidden; }
+.bdx-cc-media img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; }
+.bdx-cc-media.is-icon .range-icon { position: absolute; top: 50%; left: 50%; margin: -38px 0 0 -38px; }
+/* many categories: show four and a half cards so it is clear the row scrolls sideways */
+@media (min-width: 900px) { .bdx-catcards.is-row > li { flex-basis: calc((100% - 4 * 14px) / 4.5); } }
+@media (max-width: 639px) {
+  /* phones: a compact brand header (small logo beside the title, two buttons side by side) so the categories show sooner */
+  .bdx-hero-brand { padding-block: 14px 16px; }
+  .bdx-hero-brand .bdx-bh { grid-template-columns: 64px minmax(0, 1fr); gap: 10px 14px; align-items: start; }
+  .bdx-hero-brand .bdx-bh-logo { width: 64px; height: 64px; padding: 9px; border-radius: 14px; margin-top: 4px; }
+  .bdx-hero-brand .bdx-bh-logo .bdx-wordmark { font-size: .62rem; letter-spacing: .02em; }
+  .bdx-hero-brand .bdx-bh-logo .bdx-wordmark::after { display: none; }
+  .bdx-hero-brand h1 { font-size: 1.45rem; }
+  .bdx-hero-brand .page-lead { font-size: .88rem; line-height: 1.45; }
+  .bdx-hero-brand .bdx-stats { display: none; }
+  .bdx-hero-brand .bdx-bh-acts { grid-column: 1 / -1; flex-wrap: nowrap; gap: 8px; }
+  .bdx-hero-brand .bdx-bh-acts .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding-inline: 8px; font-size: .8rem; white-space: nowrap; }
+  .bdx-hero-brand .bdx-bh-acts .btn .i { width: 16px; height: 16px; }
+}
+@media (max-width: 639px) {
+  .bdx-hero-brand .bdx-bh-acts .btn { gap: 5px; padding-inline: 6px; font-size: .76rem; }
+  .bdx-hero-brand .bdx-bh-acts .bdx-btn-ghost .i { display: none; }
+  .bdx-hero-brand .bdx-bh-logo .bdx-wordmark { font-size: .56rem; white-space: nowrap; overflow-wrap: normal; text-overflow: clip; }
+}
+/* "More in" on tablets: 3 across x 3 (4 across was too narrow for the two card buttons at 768px) */
+@media (min-width: 768px) and (max-width: 1099px) { .bdx-more-sec .bdx-pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bdx-more-sec .bdx-pgrid > li:nth-child(n+9) { display: flex; } .bdx-more-sec .bdx-pgrid > li:nth-child(n+10) { display: none; } }
+@media (max-width: 639px) { .bdx-catcards, .bdx-catcards.is-row { scroll-padding-inline: 16px; } }

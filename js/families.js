@@ -2,7 +2,7 @@
 // Products page (?group= and ?family=). Everything is read from the catalogue's own category, brand and product name.
 // A product whose model line is not written in its name is put in a clearly named "other" family and listed for review
 // in the internal report; nothing is guessed.
-import { groupOf, parseTitle } from "./discovery.js?v=20261231brand2";
+import { groupOf, parseTitle } from "./discovery.js?v=20261231brand3";
 
 const name = (p) => p.name;
 const g = (slug) => (p) => groupOf(p) === slug;

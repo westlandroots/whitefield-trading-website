@@ -1,9 +1,9 @@
 // Brand landing pages, range pages and series pages. The static page carries data-brand / data-range / data-series on <html>.
 // brands.html (data-brand="all") is the brand directory: featured brands, search, A to Z and logo cards.
-import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261231brand2";
-import { CONFIG } from "../config.js?v=20261231brand2";
-import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261231brand2";
-import { BRAND_AR } from "../i18n-ar.js?v=20261231brand2";
+import { loadCatalog, esc, imageHTML, productUrl, whatsappLink, matchesQuery, tierRank } from "../catalog.js?v=20261231brand3";
+import { CONFIG } from "../config.js?v=20261231brand3";
+import { siteMap, FACETS, facetValues, keySpecs, swatch, parseTitle } from "../discovery.js?v=20261231brand3";
+import { BRAND_AR } from "../i18n-ar.js?v=20261231brand3";
 
 const MAIN = ["Apple", "Sony", "JBL", "Fujifilm", "HP", "DJI", "Anker", "SanDisk", "Samsung", "Canon", "Nikon"];
 // A real catalogue photo for a range tile where the first product with a photo is not the best picture (brand|range: SKU).
@@ -52,7 +52,7 @@ export async function init() {
   const title = s ? s.name : r ? `${b.brand} ${r.label}` : `${b.brand} Products`;
   const intro = s ? `${s.name} models from ${b.brand} available through Whitefield Trading. Choose a model to see its details, or request a quote.`
     : r ? `${b.brand} ${r.label} available through Whitefield Trading in Dubai. Filter by the details listed in our catalogue, then request a quote.`
-    : `Browse ${b.brand} products ${b.ranges.length > 1 ? "across" : "in"} ${listJoin(b.ranges.map((x) => x.label))}. Prices and availability on request.`;
+    : `Browse ${b.brand} products ${b.ranges.length > 1 ? "across" : "in"} ${b.ranges.length > 4 ? `${b.ranges.slice(0, 3).map((x) => x.label).join(", ")} and more` : listJoin(b.ranges.map((x) => x.label))}. Prices and availability on request.`;
   document.title = `${s ? `${b.brand} ${s.name}` : r ? `${b.brand} ${r.label}` : b.brand} | Whitefield Trading Co. L.L.C., Dubai`;
 
   const scope = s ? s.products : r ? r.products : b.products;
@@ -89,7 +89,7 @@ export async function init() {
   </section>
   ${showRanges ? `<section class="section brand-sec brand-cats bdx-sec"><div class="container">
     <div class="section-head"><div><p class="eyebrow dark">Explore categories</p><h2>Shop ${esc(b.brand)} by category</h2></div></div>
-    <ul class="range-grid range-grid-lg bdx-ranges">${b.ranges.map((x) => rangeTile(x)).join("")}</ul></div></section>` : ""}
+    <ul class="bdx-catcards${b.ranges.length > 6 ? " is-row" : ""}" style="--n:${Math.min(b.ranges.length, 5)}">${b.ranges.map((x) => catCard(x)).join("")}</ul></div></section>` : ""}
   ${showLineup ? `<section class="section brand-sec section-tint bdx-sec"><div class="container">
     <div class="section-head"><div><p class="eyebrow dark">Explore the lineup</p><h2>${r ? `${esc(r.label)} lineup` : `The ${esc(b.brand)} lineup`}</h2></div></div>
     <ul class="lineup-grid">${lineup.map(seriesTile).join("")}</ul></div></section>` : ""}
@@ -102,7 +102,7 @@ export async function init() {
   <section class="other-brands bdx-others"><div class="container"><div class="section-head"><div><p class="eyebrow dark">More brands</p><h2>Browse other brands</h2></div><a class="link-arrow" href="brands.html">View all brands ${icon("arrow")}</a></div>
     <ul class="bdx-grid bdx-grid-compact">${others.map((x) => brandCard(x)).join("")}<li><a class="bdx-card bdx-card-all" href="brands.html"><span class="bdx-all-text">All brands</span><span class="bdx-go">${icon("arrow")}</span></a></li></ul></div></section>`;
 
-  renderListing(document.getElementById("listing"), scope, s ? `${b.brand} ${s.name}` : r ? `${b.brand} ${r.label}` : `All ${b.brand} products`, showRanges ? b.ranges : null, b.brand);
+  renderListing(document.getElementById("listing"), scope, s ? `${b.brand} ${s.name}` : r ? `${b.brand} ${r.label}` : `All ${b.brand} products`, showRanges ? b.ranges : null, b.brand, showRanges);
 }
 
 // up to n products, taking one from each brand in turn so a single brand does not fill the row; current models and photos first
@@ -123,6 +123,13 @@ function media(p, ic) {
 function rangeTile(x) {
   const href = x.path ?? (x.products.length === 1 ? productUrl(x.products[0]) : null);
   return `<li><a class="range-tile" href="${href}"><span class="range-media">${media(x.products.find((p) => p.sku === RANGE_PHOTOS[`${BRAND}|${x.slug}`]) ?? pick(x.products), x.icon)}</span><span class="range-name">${esc(x.label)}</span><svg class="i range-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`;
+}
+// big picture card for a category on a brand page (photo, name, "View products")
+function catCard(x) {
+  const href = x.path ?? (x.products.length === 1 ? productUrl(x.products[0]) : `?cat=${x.slug}#products`);
+  const p = x.products.find((y) => y.sku === RANGE_PHOTOS[`${BRAND}|${x.slug}`]) ?? pick(x.products);
+  return `<li><a class="bdx-cc" href="${href}"><span class="bdx-cc-media${p.image ? "" : " is-icon"}">${media(p, x.icon)}</span>
+    <span class="bdx-cc-name">${esc(x.label)}</span><span class="bdx-cc-go"><span>View products</span> ${icon("arrow")}</span></a></li>`;
 }
 function seriesTile(y) {
   const href = y.path ?? (y.products.length === 1 ? productUrl(y.products[0]) : y.range?.path ?? "#listing");
@@ -164,7 +171,7 @@ function bizBand(what, wa) {
 }
 
 // Listing with search, category chips (brand pages), filters built from the catalogue and sort; selections are kept in the address so a filtered page can be shared
-function renderListing(el, all, allHeading, ranges, brandName) {
+function renderListing(el, all, allHeading, ranges, brandName, hideChips = false) {
   const q = new URLSearchParams(location.search);
   let cat = ranges && ranges.some((x) => x.slug === q.get("cat")) ? q.get("cat") : "all";
   let sort = q.get("sort") ?? "recommended";
@@ -179,6 +186,16 @@ function renderListing(el, all, allHeading, ranges, brandName) {
     return { k, label: name, values: values.sort((a, c) => a.localeCompare(c, "en", { numeric: true })) };
   }).filter((f) => f.values.length > 1);
   let facets = facetsOf(scopeOf());
+  // small accessories (adapters, cables, cases…) after the main products in "Recommended"
+  const accSkus = new Set((ranges ?? []).filter((x) => /accessor/.test(x.slug)).flatMap((x) => x.products.map((p) => p.sku)));
+  // then taking turns between the categories (a Mac, an iPad, an iPhone, then the next Mac…), so the first row shows the range;
+  // inside a category, models from the lineup with a photo come first
+  const inSeries = new Set((ranges ?? []).flatMap((x) => x.series.flatMap((y) => y.products.map((p) => p.sku))));
+  const mixRank = new Map();
+  (ranges ?? []).forEach((x, i) => x.products.slice().sort((a, c) => tierRank(a) - tierRank(c) || inSeries.has(c.sku) - inSeries.has(a.sku) || (!!c.image - !!a.image) || a.name.localeCompare(c.name, "en", { numeric: true }))
+    .forEach((p, k) => mixRank.set(p.sku, k * 100 + i)));
+  const mix = (p) => mixRank.get(p.sku) ?? 0;
+  const isAcc = (p) => (accSkus.has(p.sku) || /\b(adapter|cable|charger|case|cover|protector|screen protector|strap|band)\b/i.test(p.name) ? 1 : 0);
   const sel = Object.fromEntries(FACETS.map(([k]) => [k, new Set(q.getAll(k))]));
 
   const draw = () => {
@@ -186,9 +203,9 @@ function renderListing(el, all, allHeading, ranges, brandName) {
     const heading = cat === "all" ? allHeading : `${brandName} ${ranges.find((x) => x.slug === cat).label}`;
     const list = scope.filter((p) => (!text.trim() || matchesQuery(p, text)) && facets.every((f) => !sel[f.k].size || sel[f.k].has(vals.get(p.sku)[f.k])))
       .sort((x, y) => sort === "az" ? x.name.localeCompare(y.name, "en", { numeric: true }) : sort === "za" ? y.name.localeCompare(x.name, "en", { numeric: true })
-        : tierRank(x) - tierRank(y) || (!!y.image - !!x.image) || x.name.localeCompare(y.name, "en", { numeric: true }));
+        : tierRank(x) - tierRank(y) || isAcc(x) - isAcc(y) || mix(x) - mix(y) || (!!y.image - !!x.image) || x.name.localeCompare(y.name, "en", { numeric: true }));
     const active = facets.flatMap((f) => [...sel[f.k]].map((v) => [f.k, v]));
-    el.innerHTML = `${ranges ? `<div class="bdx-cats" role="group" aria-label="Category"><button type="button" class="sf-chip" aria-pressed="${cat === "all"}" data-cat="all">All</button>${ranges.map((x) =>
+    el.innerHTML = `${ranges && (!hideChips || cat !== "all") ? `<div class="bdx-cats" role="group" aria-label="Category"><button type="button" class="sf-chip" aria-pressed="${cat === "all"}" data-cat="all">All</button>${ranges.map((x) =>
       `<button type="button" class="sf-chip" aria-pressed="${cat === x.slug}" data-cat="${x.slug}">${esc(x.label)}</button>`).join("")}</div>` : ""}
       <div class="listing">
       ${facets.length ? `<aside class="facets" aria-label="Filters"><details class="facets-box"${facetsOpen ? " open" : ""}><summary>Filters${active.length ? ` (${active.length})` : ""}</summary>

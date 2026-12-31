@@ -119,7 +119,7 @@ const PATTERNS = [
   [/^(.+) lineup$/, (m) => `تشكيلة ${tt(m[1])}`],
   [/^Search (.+)$/, (m) => `البحث في ${tt(m[1])}`],
   [/^Browse (?:(\d+) )?(.+?) products? (across|in) (.+)\. Prices and availability on request\.$/, (m) => {
-    const ranges = listJoin(splitList(m[4]).map((x) => label(x) ?? x));
+    const ranges = listJoin(splitList(m[4]).map((x) => label(x) ?? (x === "more" ? "غيرها" : x)));
     return `تصفح ${m[1] ? `${m[1]} من ` : ""}منتجات ${m[2]} ${m[3] === "in" ? "في فئة" : "ضمن فئات"} ${ranges}. الأسعار والتوفر عند الطلب.`;
   }],
   [/^(.+) available through Whitefield Trading in Dubai\. Filter by the details listed in our catalogue, then request a quote\.$/,
